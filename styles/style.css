@@ -1,5 +1,241 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
-
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--text-color);
+  background-color: var(--page-color);
+  background-image: var(--cover);
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.decorated-zone {
+  position: relative;
+  display: grid;
+  block-size: 100vh;
+  min-block-size: 668px;
+  padding: var(--edge);
+}
+
+.decorated-zone::before,
+.decorated-zone::after {
+  content: '';
+  position: absolute;
+  inline-size: 25px;
+  block-size: 25px;
+  color: var(--heading-color);
+}
+
+.decorated-zone::before {
+  inset-block-start: var(--edge);
+  inset-inline-end: var(--edge);
+  border-block-start: 1px solid;
+  border-inline-end: 1px solid;
+}
+
+.decorated-zone::after {
+  inset-block-end: var(--edge);
+  inset-inline-start: var(--edge);
+  border-block-end: 1px solid;
+  border-inline-start: 1px solid;
+}
+
+.header {
+  grid-template-rows: 1fr min-content 1fr;
+  align-items: center;
+}
+
+.header__rec {
+  position: absolute;
+  inset-block-start: var(--edge);
+  inset-inline-end: calc(var(--edge) + 9px);
+  display: var(--record);
+  align-items: center;
+  gap: 10px;
+  color: var(--accent-color);
+  line-height: 25px;
+}
+
+.header__rec::after {
+  content: '';
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background-color: currentColor;
+  box-shadow: 0 0 4px 2px currentColor;
+}
+
+.header__theme-menu {
+  justify-self: end;
+}
+
+.header__theme-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header__theme-menu-button {
+  display: block;
+  padding: 1.5px 13px;
+  border: 1px solid transparent;
+  color: var(--heading-color);
+  line-height: 1;
+  text-transform: lowercase;
+  background: transparent;
+  cursor: pointer;
+}
+
+.header__theme-menu-button:hover {
+  border-color: var(--hover-color);
+}
+
+.header__theme-menu-button:focus,
+.card a:focus {
+  outline: none;
+}
+
+.header__theme-menu-button:focus-visible {
+  border-block-end-color: currentColor;
+}
+
+.header__theme-menu-button_active {
+  border-color: currentColor;
+  pointer-events: none;
+}
+
+.headline {
+  color: var(--title-color);
+  font-size: var(--headline-size);
+  line-height: 0.825;
+  text-shadow: 4px 4px 0 var(--accent-color);
+}
+
+.highlight {
+  color: var(--highlight-color);
+  font-size: inherit;
+  font-weight: 700;
+  background-color: var(--accent-color);
+}
+
+.content {
+  display: grid;
+  gap: var(--section-gap);
+  padding: var(--content-padding) var(--edge);
+}
+
+.section,
+.section__cards {
+  display: grid;
+  align-items: start;
+  gap: 20px;
+}
+
+.section__title {
+  color: var(--heading-color);
+  font-size: inherit;
+}
+
+.card__tip {
+  font-weight: 400;
+}
+
+.card p {
+  margin-block-start: 10px;
+}
+
+.card a {
+  text-decoration: none;
+  text-shadow: 2px 2px 0 var(--accent-color);
+}
+
+.card a:hover {
+  border-block-end: 1px solid currentColor;
+}
+
+.card a:focus-visible {
+  outline: 1px solid currentColor;
+}
+
+.gallery__grid {
+  display: grid;
+  gap: var(--gallery-gap);
+  margin-block-start: var(--gallery-gap);
+}
+
+.gallery__image {
+  display: block;
+  inline-size: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.footer {
+  place-items: center;
+}
+
+.footer .headline {
+  text-shadow: 2px 2px 0 var(--accent-color);
+}
+
+@media (width >= 768px) {
+  .decorated-zone {
+    min-block-size: 768px;
+  }
+
+  .header .headline {
+    margin-inline-start: calc(-1 * var(--edge));
+  }
+
+  .header__intro {
+    justify-self: end;
+    inline-size: 50%;
+  }
+
+  .section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .section_factors .section__cards {
+    grid-column: 1 / -1;
+  }
+
+  .gallery__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      'sun sun ice'
+      'tape books ice'
+      'tape street street';
+  }
+
+  .gallery__image {
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .gallery__image_sunset { grid-area: sun; }
+  .gallery__image_ice-cream { grid-area: ice; }
+  .gallery__image_tape { grid-area: tape; }
+  .gallery__image_books { grid-area: books; }
+  .gallery__image_street { grid-area: street; }
+}
+
+@media (width >= 1024px) {
+  .header__theme-menu {
+    place-self: start center;
+  }
+
+  .header__theme-menu-list {
+    flex-direction: row;
+  }
+
+  .section,
+  .section_factors .section__cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .section:not(.section_factors) .section__cards {
+    grid-column: 2 / -1;
+  }
 }
