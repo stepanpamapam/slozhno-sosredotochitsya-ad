@@ -214,11 +214,26 @@
     min-block-size: 0;
   }
 
-  .gallery__image_sunset { grid-area: sun; }
-  .gallery__image_ice-cream { grid-area: ice; }
-  .gallery__image_tape { grid-area: tape; }
-  .gallery__image_books { grid-area: books; }
-  .gallery__image_street { grid-area: street; }
+  .gallery__image_sunset {
+    grid-area: sun;
+  }
+
+  .gallery__image_ice-cream {
+    grid-area: ice;
+  }
+
+  .gallery__image_tape {
+    grid-area: tape;
+  }
+
+  .gallery__image_books {
+    grid-area: books;
+  }
+
+  .gallery__image_street {
+    grid-area: street;
+  }
+
 }
 
 @media (width >= 1024px) {
